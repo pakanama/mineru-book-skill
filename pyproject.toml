@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mineru-book-skill"
+version = "0.1.0"
+description = "Turn any PDF into a structured knowledge base for LLM querying using MinerU"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["mineru", "pdf", "knowledge-base", "llm", "rag", "claude-code", "skill"]
+authors = [{name = "mineru-book-skill contributors"}]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Text Processing :: Markup",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "mineru-open-sdk>=0.1.0",
+    "openai>=1.0.0",
+    "pypdf>=4.0.0",
+    "click>=8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.3.0",
+    "build>=1.0.0",
+]
+test = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/pakanama/mineru-book-skill"
+Repository = "https://github.com/pakanama/mineru-book-skill"
+Issues = "https://github.com/pakanama/mineru-book-skill/issues"
+
+[project.scripts]
+mineru-book-skill = "mineru_book_skill.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
